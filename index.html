@@ -3,31 +3,74 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Ateeb</title>
-  <meta name="description" content="Ateeb's projects, posts and engineering notes.">
-  <style>
-    :root { --bg: #fbfaf7; --fg: #1d1d1b; --muted: #6b6a66; --link: #1f5fbf; }
-    @media (prefers-color-scheme: dark) {
-      :root { --bg: #141413; --fg: #ecebe6; --muted: #9a9994; --link: #8ab4f8; }
-    }
-    * { box-sizing: border-box; }
-    body {
-      margin: 0; background: var(--bg); color: var(--fg);
-      font: 18px/1.6 system-ui, -apple-system, "Segoe UI", sans-serif;
-    }
-    main { max-width: 40rem; margin: 0 auto; padding: 18vh 16px 4rem; }
-    h1 { font-size: 2.4rem; margin: 0 0 .5rem; letter-spacing: -0.02em; }
-    p { margin: 0 0 1rem; }
-    .muted { color: var(--muted); }
-    a { color: var(--link); }
-  </style>
+  <title>Ateeb Ahmed</title>
+  <meta name="description" content="Ateeb Ahmed: engineer at Careem, teaches undergraduate software engineering, builds small tools for planning and focus.">
+  <link rel="stylesheet" href="/style.css">
 </head>
 <body>
   <main>
-    <h1>Ateeb</h1>
-    <p>Projects, posts and small engineering notes will live here.</p>
-    <p class="muted">Nothing is published yet. The first pieces are on their way.</p>
-    <p><a href="https://github.com/Ateeb098123">GitHub</a></p>
+    <header>
+      <h1>Ateeb Ahmed</h1>
+      <p class="lede">Engineer at Careem. I teach software engineering to undergraduates and build small tools for how I plan and work.</p>
+    </header>
+
+    <section aria-labelledby="about">
+      <h2 id="about">About</h2>
+      <p>By day I work on software at Careem. Outside work, I teach and I tinker.</p>
+      <p>When I teach, I start small: one problem, the fix for it, and only then the name of the idea. Each step builds on the last, so students see why a concept exists before they have to remember it.</p>
+      <p>The tools I build are mostly for myself: plain-text goal tracking, a calmer way to plan a day, and a reader for the design docs my AI agents write.</p>
+    </section>
+
+    <section aria-labelledby="teaching">
+      <h2 id="teaching">Teaching</h2>
+      <ul class="list">
+        <li>
+          <h3>From Requests to Events</h3>
+          <p>The first lecture in my series on event-driven architecture. It walks from plain request-and-response calls to queues, brokers, logs and partitions in 18 small steps, with interactive simulators and diagrams along the way.</p>
+        </li>
+        <li>
+          <h3>CS 318x · Enterprise Software Development</h3>
+          <p>A course I'm designing for Fall 2026, with a set of AI agents that help plan the lectures, labs and simulations.</p>
+        </li>
+      </ul>
+    </section>
+
+    <section aria-labelledby="projects">
+      <h2 id="projects">Projects</h2>
+      <ul class="list">
+        <li>
+          <div class="row"><h3>Constellation</h3><span class="meta">Python · plain text</span></div>
+          <p>A goal system that fits in a folder: at most four quests per 90 days, each with lead metrics I control. I log actions one line at a time, and a weekly review tells me what I hit, what I missed and where the plan isn't working.</p>
+        </li>
+        <li>
+          <div class="row"><h3>Bridge</h3><span class="meta">TypeScript · local-first</span></div>
+          <p>A personal chief of staff. A quiet front page holds the current chapter's what, why and how. Below it sit an hourly map of today, a balance view of the week, and an AI companion that proposes one concrete next move.</p>
+        </li>
+        <li>
+          <div class="row"><h3>Plan Hub</h3><span class="meta">Node · local</span></div>
+          <p>A reader for the plans and design docs my AI agents write. It groups them by project, shows what changed since I last reviewed, and lets me comment on a single passage.</p>
+        </li>
+        <li>
+          <div class="row"><h3>Course simulation platform</h3><span class="meta">prototype</span></div>
+          <p>An AI plays a simulated company, Riverside Clinics, for student software-engineering teams to work with.</p>
+        </li>
+      </ul>
+    </section>
+
+    <section aria-labelledby="small">
+      <h2 id="small">Small things</h2>
+      <p>My AI agents are named after characters from The Stormlight Archive and The Wheel of Time. Dalinar is the CTO, Navani writes code, Nynaeve does QA and Min reads the data.</p>
+    </section>
+
+    <section aria-labelledby="elsewhere">
+      <h2 id="elsewhere">Elsewhere</h2>
+      <ul class="links">
+        <li><a href="https://github.com/Ateeb098123">GitHub</a></li>
+        <li><a href="mailto:ateeb.ahmed123098@gmail.com">Email</a></li>
+      </ul>
+    </section>
+
+    <footer>Plain HTML on GitHub Pages.</footer>
   </main>
 </body>
 </html>
