@@ -27,10 +27,91 @@
         <li>
           <h3>From Requests to Events</h3>
           <p>The first lecture in my series on event-driven architecture. It walks from plain request-and-response calls to queues, brokers, logs and partitions in 18 small steps, with interactive simulators and diagrams along the way.</p>
+          <figure class="fig">
+            <svg class="dg" viewBox="0 0 560 140" role="img" aria-label="Before: checkout calls the email service and waits for its reply. After: checkout publishes once to a broker, and email, warehouse and analytics each read from it at their own pace.">
+              <defs>
+                <marker id="l1a" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L8,4 L0,8 z" fill="currentColor"/></marker>
+              </defs>
+              <text x="0" y="14" class="ts">Direct call</text>
+              <rect x="0" y="48" width="86" height="34" rx="6" class="box"/>
+              <text x="43" y="69" text-anchor="middle">Checkout</text>
+              <rect x="154" y="48" width="86" height="34" rx="6" class="box"/>
+              <text x="197" y="69" text-anchor="middle">Email</text>
+              <text x="120" y="42" text-anchor="middle" class="ts">send receipt</text>
+              <line x1="86" y1="58" x2="152" y2="58" class="ln" marker-end="url(#l1a)"/>
+              <line x1="154" y1="72" x2="88" y2="72" class="ln dash" marker-end="url(#l1a)"/>
+              <text x="120" y="100" text-anchor="middle" class="ts">checkout waits for the reply</text>
+              <text x="120" y="124" text-anchor="middle" class="ts">if Email is down, checkout fails</text>
+
+              <line x1="262" y1="8" x2="262" y2="132" class="ln mut dash"/>
+
+              <text x="284" y="14" class="ts">Through a broker</text>
+              <rect x="284" y="56" width="66" height="34" rx="6" class="box"/>
+              <text x="317" y="77" text-anchor="middle">Checkout</text>
+              <text x="376" y="64" text-anchor="middle" class="ts">publish</text>
+              <line x1="350" y1="73" x2="400" y2="73" class="ln" marker-end="url(#l1a)"/>
+              <rect x="402" y="48" width="56" height="50" rx="6" class="box acc"/>
+              <text x="430" y="66" text-anchor="middle" class="acct">Broker</text>
+              <rect x="410" y="77" width="11" height="11" rx="2" class="fa"/>
+              <rect x="424" y="77" width="11" height="11" rx="2" class="fa"/>
+              <rect x="438" y="77" width="11" height="11" rx="2" class="fa"/>
+              <line x1="458" y1="73" x2="484" y2="36" class="ln" marker-end="url(#l1a)"/>
+              <line x1="458" y1="73" x2="484" y2="73" class="ln" marker-end="url(#l1a)"/>
+              <line x1="458" y1="73" x2="484" y2="110" class="ln" marker-end="url(#l1a)"/>
+              <rect x="486" y="22" width="74" height="26" rx="6" class="box"/>
+              <text x="523" y="39" text-anchor="middle">Email</text>
+              <rect x="486" y="60" width="74" height="26" rx="6" class="box"/>
+              <text x="523" y="77" text-anchor="middle">Warehouse</text>
+              <rect x="486" y="98" width="74" height="26" rx="6" class="box"/>
+              <text x="523" y="115" text-anchor="middle">Analytics</text>
+              <text x="422" y="136" text-anchor="middle" class="ts">each reads at its own pace</text>
+            </svg>
+            <figcaption>The lecture starts with checkout calling the email service and waiting. A broker in between lets checkout publish once and move on. The rest of the lecture deals with what that move brings: crashes, duplicates, backlogs and ordering.</figcaption>
+          </figure>
         </li>
         <li>
           <h3>CS 318x · Enterprise Software Development</h3>
           <p>A course I'm designing for Fall 2026, with a set of AI agents that help plan the lectures, labs and simulations.</p>
+          <figure class="fig">
+            <svg class="dg" viewBox="0 0 560 144" role="img" aria-label="Four course-design agents in a chain: the course auditor flags weeks to fix, the topic explorer writes a topic brief that I approve, the content architect writes lectures and simulation requests, and the simulation architect builds the simulations. All four load the same CLAUDE.md file.">
+              <defs>
+                <marker id="l2a" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L8,4 L0,8 z" fill="currentColor"/></marker>
+              </defs>
+              <rect x="0" y="34" width="95" height="44" rx="6" class="box"/>
+              <text x="47.5" y="52" text-anchor="middle">Course</text>
+              <text x="47.5" y="68" text-anchor="middle">auditor</text>
+              <rect x="155" y="34" width="95" height="44" rx="6" class="box"/>
+              <text x="202.5" y="52" text-anchor="middle">Topic</text>
+              <text x="202.5" y="68" text-anchor="middle">explorer</text>
+              <rect x="310" y="34" width="95" height="44" rx="6" class="box"/>
+              <text x="357.5" y="52" text-anchor="middle">Content</text>
+              <text x="357.5" y="68" text-anchor="middle">architect</text>
+              <rect x="465" y="34" width="95" height="44" rx="6" class="box"/>
+              <text x="512.5" y="52" text-anchor="middle">Simulation</text>
+              <text x="512.5" y="68" text-anchor="middle">architect</text>
+
+              <line x1="95" y1="50" x2="153" y2="50" class="ln" marker-end="url(#l2a)"/>
+              <line x1="250" y1="50" x2="308" y2="50" class="ln" marker-end="url(#l2a)"/>
+              <line x1="405" y1="50" x2="463" y2="50" class="ln" marker-end="url(#l2a)"/>
+              <text x="125" y="66" text-anchor="middle" class="ts">weeks</text>
+              <text x="125" y="78" text-anchor="middle" class="ts">to fix</text>
+              <text x="280" y="66" text-anchor="middle" class="ts">topic</text>
+              <text x="280" y="78" text-anchor="middle" class="ts">brief</text>
+              <text x="435" y="66" text-anchor="middle" class="ts">sim</text>
+              <text x="435" y="78" text-anchor="middle" class="ts">request</text>
+              <circle cx="280" cy="50" r="4" class="fa"/>
+              <text x="280" y="24" text-anchor="middle" class="ts acct">I approve</text>
+              <line x1="280" y1="28" x2="280" y2="44" class="ln acc"/>
+
+              <line x1="47.5" y1="78" x2="47.5" y2="110" class="ln mut dot"/>
+              <line x1="202.5" y1="78" x2="202.5" y2="110" class="ln mut dot"/>
+              <line x1="357.5" y1="78" x2="357.5" y2="110" class="ln mut dot"/>
+              <line x1="512.5" y1="78" x2="512.5" y2="110" class="ln mut dot"/>
+              <rect x="0" y="110" width="560" height="30" rx="6" class="box mut dash"/>
+              <text x="280" y="129" text-anchor="middle" class="ts">CLAUDE.md · course facts, principles, decisions log</text>
+            </svg>
+            <figcaption>Four of the six agents form a chain, each handing a document to the next. Nothing moves past the topic brief until I approve it. All of them load the same CLAUDE.md at the start of every session, so a decision made once holds across sessions.</figcaption>
+          </figure>
         </li>
       </ul>
     </section>
@@ -41,18 +122,165 @@
         <li>
           <div class="row"><h3>Constellation</h3><span class="meta">Python · plain text</span></div>
           <p>A goal system that fits in a folder: at most four quests per 90 days, each with lead metrics I control. I log actions one line at a time, and a weekly review tells me what I hit, what I missed and where the plan isn't working.</p>
+          <figure class="fig">
+            <svg class="dg" viewBox="0 0 560 142" role="img" aria-label="Quests and a one-line-per-action log feed a weekly review, which writes a digest of what was hit and missed, and calendar blocks for next week. The digest feeds back into adjusting the quests.">
+              <defs>
+                <marker id="l3a" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L8,4 L0,8 z" fill="currentColor"/></marker>
+              </defs>
+              <path d="M485,34 V14 H75 V32" class="ln mut dash" marker-end="url(#l3a)"/>
+              <text x="280" y="28" text-anchor="middle" class="ts">adjust the plan</text>
+
+              <rect x="0" y="34" width="150" height="40" rx="6" class="box"/>
+              <text x="14" y="51" class="tb">quests/</text>
+              <text x="14" y="66" class="ts">at most 4 per 90 days</text>
+              <rect x="0" y="96" width="150" height="40" rx="6" class="box"/>
+              <text x="14" y="113" class="tb">log.md</text>
+              <text x="14" y="128" class="ts">one line per action</text>
+
+              <line x1="150" y1="54" x2="213" y2="77" class="ln" marker-end="url(#l3a)"/>
+              <line x1="150" y1="116" x2="213" y2="93" class="ln" marker-end="url(#l3a)"/>
+
+              <rect x="215" y="60" width="130" height="50" rx="6" class="box acc"/>
+              <text x="280" y="81" text-anchor="middle" class="tb acct">weekly review</text>
+              <text x="280" y="97" text-anchor="middle" class="ts">constellation.py</text>
+
+              <line x1="345" y1="77" x2="408" y2="54" class="ln" marker-end="url(#l3a)"/>
+              <line x1="345" y1="93" x2="408" y2="116" class="ln" marker-end="url(#l3a)"/>
+
+              <rect x="410" y="34" width="150" height="40" rx="6" class="box"/>
+              <text x="424" y="51" class="tb">digest</text>
+              <text x="424" y="66" class="ts">hit · missed · why</text>
+              <rect x="410" y="96" width="150" height="40" rx="6" class="box"/>
+              <text x="424" y="113" class="tb">calendar blocks</text>
+              <text x="424" y="128" class="ts">.ics for next week</text>
+            </svg>
+            <figcaption>Everything is a text file. The weekly review reads the quests and the log, then writes a digest and a calendar file of time blocks for the coming week. Reading the digest is how I adjust the plan.</figcaption>
+          </figure>
         </li>
         <li>
           <div class="row"><h3>Bridge</h3><span class="meta">TypeScript · local-first</span></div>
           <p>A personal chief of staff. A quiet front page holds the current chapter's what, why and how. Below it sit an hourly map of today, a balance view of the week, and an AI companion that proposes one concrete next move.</p>
+          <figure class="fig">
+            <svg class="dg" viewBox="0 0 560 164" role="img" aria-label="Four levels narrow from the long view to right now: North Star, then Horizon from pillars down to tasks, then the week, then today's hourly map. A Chief of Staff companion proposes one move for right now: start, shrink to 15 minutes, or swap.">
+              <defs>
+                <marker id="l4a" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L8,4 L0,8 z" fill="currentColor"/></marker>
+                <marker id="l4b" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L8,4 L0,8 z" class="fa"/></marker>
+              </defs>
+              <rect x="0" y="4" width="340" height="30" rx="6" class="box"/>
+              <text x="14" y="24" class="tb">North Star</text>
+              <text x="326" y="24" text-anchor="end" class="ts">what · why · how</text>
+              <line x1="170" y1="34" x2="170" y2="44" class="ln" marker-end="url(#l4a)"/>
+              <rect x="0" y="46" width="340" height="30" rx="6" class="box"/>
+              <text x="14" y="66" class="tb">Horizon</text>
+              <text x="326" y="66" text-anchor="end" class="ts">pillars → goals → use cases → tasks</text>
+              <line x1="170" y1="76" x2="170" y2="86" class="ln" marker-end="url(#l4a)"/>
+              <rect x="0" y="88" width="340" height="30" rx="6" class="box"/>
+              <text x="14" y="108" class="tb">Week</text>
+              <text x="326" y="108" text-anchor="end" class="ts">balance across goals</text>
+              <line x1="170" y1="118" x2="170" y2="128" class="ln" marker-end="url(#l4a)"/>
+              <rect x="0" y="130" width="340" height="30" rx="6" class="box"/>
+              <text x="14" y="150" class="tb">Today</text>
+              <text x="326" y="150" text-anchor="end" class="ts">hourly map · 15-minute blocks</text>
+
+              <rect x="400" y="78" width="160" height="58" rx="6" class="box acc"/>
+              <text x="480" y="98" text-anchor="middle" class="tb acct">Chief of Staff</text>
+              <text x="480" y="114" text-anchor="middle" class="ts">one move for right now:</text>
+              <text x="480" y="128" text-anchor="middle" class="ts">start · shrink · swap</text>
+              <line x1="400" y1="128" x2="344" y2="145" class="ln acc" marker-end="url(#l4b)"/>
+            </svg>
+            <figcaption>Each level narrows the one above it, from the long-term picture down to the next hour. The companion only ever suggests one move at a time: start the block, shrink it to 15 minutes, or swap it for something else.</figcaption>
+          </figure>
         </li>
         <li>
           <div class="row"><h3>Plan Hub</h3><span class="meta">Node · local</span></div>
           <p>A reader for the plans and design docs my AI agents write. It groups them by project, shows what changed since I last reviewed, and lets me comment on a single passage.</p>
+          <figure class="fig">
+            <svg class="dg" viewBox="0 0 560 148" role="img" aria-label="Claude Code writes a doc, a hook fires on the write, and the hub commits it to a git repo of epic folders. The hub's reader shows docs by epic, repo and doc, and highlights what changed since I last pressed Mark reviewed.">
+              <defs>
+                <marker id="l5a" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L8,4 L0,8 z" fill="currentColor"/></marker>
+              </defs>
+              <rect x="0" y="56" width="84" height="38" rx="6" class="box"/>
+              <text x="42" y="79" text-anchor="middle">Claude Code</text>
+              <text x="106" y="68" text-anchor="middle" class="ts">writes</text>
+              <line x1="84" y1="75" x2="126" y2="75" class="ln" marker-end="url(#l5a)"/>
+              <rect x="128" y="56" width="62" height="38" rx="6" class="box"/>
+              <text x="159" y="72" text-anchor="middle">hook</text>
+              <text x="159" y="86" text-anchor="middle" class="ts">on write</text>
+              <text x="216" y="68" text-anchor="middle" class="ts">commits</text>
+              <line x1="190" y1="75" x2="240" y2="75" class="ln" marker-end="url(#l5a)"/>
+              <rect x="242" y="56" width="88" height="38" rx="6" class="box"/>
+              <text x="286" y="72" text-anchor="middle">git repo</text>
+              <text x="286" y="86" text-anchor="middle" class="ts">epic folders</text>
+              <text x="349" y="68" text-anchor="middle" class="ts">reads</text>
+              <line x1="330" y1="75" x2="368" y2="75" class="ln" marker-end="url(#l5a)"/>
+
+              <rect x="370" y="8" width="190" height="134" rx="8" class="box"/>
+              <text x="384" y="28" class="tb">Plan Hub</text>
+              <text x="384" y="48" class="ts">Epic</text>
+              <text x="446" y="48" class="ts">Repo</text>
+              <text x="508" y="48" class="ts">Doc</text>
+              <line x1="438" y1="38" x2="438" y2="108" class="ln mut"/>
+              <line x1="500" y1="38" x2="500" y2="108" class="ln mut"/>
+              <rect x="384" y="58" width="44" height="6" rx="3" class="bar"/>
+              <rect x="384" y="74" width="38" height="6" rx="3" class="bar"/>
+              <rect x="384" y="90" width="42" height="6" rx="3" class="bar"/>
+              <rect x="446" y="58" width="46" height="6" rx="3" class="bar"/>
+              <rect x="446" y="74" width="40" height="6" rx="3" class="bar"/>
+              <rect x="508" y="58" width="44" height="6" rx="3" class="bar"/>
+              <rect x="508" y="74" width="40" height="6" rx="3" class="fa"/>
+              <text x="508" y="94" class="ts acct">changed</text>
+              <rect x="384" y="116" width="86" height="18" rx="4" class="box mut"/>
+              <text x="427" y="129" text-anchor="middle" class="ts">Mark reviewed</text>
+            </svg>
+            <figcaption>The agents never have to remember to file anything. A hook fires whenever Claude Code writes a doc, and the hub commits it. Pressing Mark reviewed sets a baseline, so the next revision shows only what changed since then.</figcaption>
+          </figure>
         </li>
         <li>
           <div class="row"><h3>Course simulation platform</h3><span class="meta">prototype</span></div>
           <p>An AI plays a simulated company, Riverside Clinics, for student software-engineering teams to work with.</p>
+          <figure class="fig">
+            <svg class="dg" viewBox="0 0 560 206" role="img" aria-label="The instructor writes the company once. Inside the simulated company, the student team sits at the centre, with lines to Head office, the Clinic floor, Engineering and Outside. A thick line means more conversation, dashed means not contacted yet, dotted means arrives later, and amber means something is waiting on the team.">
+              <defs>
+                <marker id="l6a" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L8,4 L0,8 z" fill="currentColor"/></marker>
+              </defs>
+              <rect x="0" y="20" width="150" height="48" rx="6" class="box"/>
+              <text x="75" y="40" text-anchor="middle" class="tb">Instructor</text>
+              <text x="75" y="56" text-anchor="middle" class="ts">writes the company once</text>
+              <line x1="150" y1="44" x2="208" y2="44" class="ln" marker-end="url(#l6a)"/>
+
+              <line x1="0" y1="104" x2="28" y2="104" class="ln" style="stroke-width:4"/>
+              <text x="36" y="108" class="ts">more conversation</text>
+              <line x1="0" y1="126" x2="28" y2="126" class="ln dash"/>
+              <text x="36" y="130" class="ts">not contacted yet</text>
+              <line x1="0" y1="148" x2="28" y2="148" class="ln dot" style="stroke-width:2"/>
+              <text x="36" y="152" class="ts">arrives later</text>
+              <line x1="0" y1="170" x2="28" y2="170" class="ln acc" style="stroke-width:2.5"/>
+              <text x="36" y="174" class="ts">waiting on the team</text>
+
+              <rect x="210" y="4" width="350" height="198" rx="10" class="box mut dash"/>
+              <text x="224" y="22" class="ts">Riverside Clinics · simulated</text>
+
+              <line x1="385" y1="62" x2="385" y2="80" class="ln" style="stroke-width:4"/>
+              <line x1="324" y1="118" x2="347" y2="118" class="ln acc" style="stroke-width:2.5"/>
+              <line x1="423" y1="118" x2="446" y2="118" class="ln dot" style="stroke-width:2"/>
+              <line x1="385" y1="156" x2="385" y2="170" class="ln dash"/>
+
+              <rect x="335" y="26" width="100" height="36" rx="6" class="box"/>
+              <text x="385" y="42" text-anchor="middle">Head office</text>
+              <text x="385" y="56" text-anchor="middle" class="ts">incl. founder</text>
+              <rect x="224" y="101" width="100" height="34" rx="6" class="box"/>
+              <text x="274" y="122" text-anchor="middle">Clinic floor</text>
+              <rect x="446" y="101" width="100" height="34" rx="6" class="box"/>
+              <text x="496" y="122" text-anchor="middle">Engineering</text>
+              <rect x="335" y="170" width="100" height="28" rx="6" class="box"/>
+              <text x="385" y="188" text-anchor="middle">Outside</text>
+
+              <circle cx="385" cy="118" r="38" class="box acc"/>
+              <text x="385" y="116" text-anchor="middle" class="tb">Team 4</text>
+              <text x="385" y="131" text-anchor="middle" class="ts">you are here</text>
+            </svg>
+            <figcaption>The instructor writes the company once, and the platform plays it the same way for every team. Students see the whole company with their team at the centre. Each line shows how that relationship stands. The state drawn here is an example.</figcaption>
+          </figure>
         </li>
       </ul>
     </section>
